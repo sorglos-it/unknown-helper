@@ -280,6 +280,90 @@ Test-Case 'Eine unbekannte Aktion meldet einen Fehler' {
     Assert-Equal 'fehler' $r.Status 'Status'
 }
 
+# ------------------------------------------------------------------
+# winget mit 'with': mehrere Pakete in einem Eintrag
+# ------------------------------------------------------------------
+
+Write-Host ''
+Write-Host 'winget mit with' -ForegroundColor Cyan
+
+# Attrappe fuer winget: merkt sich jeden Aufruf; das Paket in $script:Scheitert
+# schlaegt fehl und ist danach auch nicht installiert.
+function Neuer-WithEintrag {
+    $e = Neuer-Eintrag 'winget' 'Haupt.Paket'
+    $e | Add-Member -NotePropertyName With -NotePropertyValue @('Zusatz.Eins', 'Zusatz.Zwei')
+    $e
+}
+function Get-Pakete { @($script:Befehle | ForEach-Object { ($_ -split ' ')[0] + ':' + ($_ -split ' ')[2] }) -join ',' }
+
+Test-Case 'with: Zusatzpakete kommen nach dem Hauptpaket und gehen vor ihm' {
+    $script:Befehle = New-Object System.Collections.Generic.List[string]
+    $script:Scheitert = 'niemand'
+    function Get-UwhWinget { 'winget.exe' }
+    function Invoke-UwhExe { param($Exe, $Arguments) $z = $Arguments -join ' '; $script:Befehle.Add($z); [pscustomobject]@{ Code = $(if ($z -like "* $script:Scheitert *") { 1 } else { 0 }); Output = 'kaputt' } }
+
+    $r = Invoke-UwhWinget (Neuer-WithEintrag) 'install'
+    Assert-Equal 'ok' $r.Status 'Installieren'
+    Assert-Equal 'install:Haupt.Paket,install:Zusatz.Eins,install:Zusatz.Zwei' (Get-Pakete) 'Installieren'
+
+    $script:Befehle.Clear()
+    $r = Invoke-UwhWinget (Neuer-WithEintrag) 'uninstall'
+    Assert-Equal 'ok' $r.Status 'Entfernen'
+    Assert-Equal 'uninstall:Zusatz.Zwei,uninstall:Zusatz.Eins,uninstall:Haupt.Paket' (Get-Pakete) 'Entfernen'
+
+    # winget upgrade findet Plugins ohne Eintrag in "Programme und Features" nicht.
+    $script:Befehle.Clear()
+    $r = Invoke-UwhWinget (Neuer-WithEintrag) 'update'
+    Assert-Equal 'upgrade:Haupt.Paket,install:Zusatz.Eins,install:Zusatz.Zwei' (Get-Pakete) 'Aktualisieren'
+}
+
+Test-Case 'with: Scheitert das Hauptpaket, bleiben die Zusatzpakete weg' {
+    $script:Befehle = New-Object System.Collections.Generic.List[string]
+    $script:Scheitert = 'Haupt.Paket'
+    function Get-UwhWinget { 'winget.exe' }
+    function Invoke-UwhExe { param($Exe, $Arguments) $z = $Arguments -join ' '; $script:Befehle.Add($z); [pscustomobject]@{ Code = $(if ($z -like "* $script:Scheitert *") { 1 } else { 0 }); Output = 'kaputt' } }
+
+    $r = Invoke-UwhWinget (Neuer-WithEintrag) 'install'
+    Assert-Equal 'fehler' $r.Status 'Status'
+    Assert-Equal 0 @($script:Befehle | Where-Object { $_ -like '*Zusatz*' }).Count 'kein Zusatzpaket versucht'
+}
+
+Test-Case 'with: Scheitert ein Zusatzpaket, laufen die uebrigen weiter und der Fehler nennt es' {
+    $script:Befehle = New-Object System.Collections.Generic.List[string]
+    $script:Scheitert = 'Zusatz.Eins'
+    function Get-UwhWinget { 'winget.exe' }
+    function Invoke-UwhExe { param($Exe, $Arguments) $z = $Arguments -join ' '; $script:Befehle.Add($z); [pscustomobject]@{ Code = $(if ($z -like "* $script:Scheitert *") { 1 } else { 0 }); Output = 'kaputt' } }
+
+    $r = Invoke-UwhWinget (Neuer-WithEintrag) 'install'
+    Assert-Equal 'fehler' $r.Status 'Status'
+    Assert-True ($r.Message -like 'Zusatz.Eins: *') "nennt das Paket: $($r.Message)"
+    Assert-Equal 1 @($script:Befehle | Where-Object { $_ -like 'install --id Zusatz.Zwei *' }).Count 'das naechste kommt trotzdem'
+}
+
+Test-Case 'with: Ist das Hauptpaket schon da, kommen die Zusatzpakete trotzdem' {
+    $script:Befehle = New-Object System.Collections.Generic.List[string]
+    function Get-UwhWinget { 'winget.exe' }
+    # Hauptpaket: install scheitert, list findet es - also schon installiert.
+    function Invoke-UwhExe { param($Exe, $Arguments) $z = $Arguments -join ' '; $script:Befehle.Add($z); [pscustomobject]@{ Code = $(if ($z -like 'install --id Haupt.Paket *') { 1 } else { 0 }); Output = '' } }
+
+    $r = Invoke-UwhWinget (Neuer-WithEintrag) 'install'
+    Assert-Equal 'ok' $r.Status 'Status'
+    Assert-Equal 1 @($script:Befehle | Where-Object { $_ -like 'install --id Zusatz.Zwei *' }).Count 'Zusatzpaket installiert'
+}
+
+Test-Case 'with geht nur mit winget und msstore' {
+    $d = Join-Path $env:TEMP ('uwh-with-{0}.yaml' -f [guid]::NewGuid().ToString('N').Substring(0, 8))
+    $t = "scripts:`r`n  gut:`r`n    provider: winget`r`n    id: Haupt.Paket`r`n    with: [Zusatz.Eins, Zusatz.Zwei]`r`n" +
+         "  schlecht:`r`n    provider: feature`r`n    id: NetFx3`r`n    with: [Zusatz.Eins]`r`n"
+    [IO.File]::WriteAllText($d, $t)
+    try {
+        $c = Read-UwhCatalogFile $d
+        Assert-Equal 'Zusatz.Eins,Zusatz.Zwei' (@($c.Entries | Where-Object { $_.Key -eq 'gut' })[0].With -join ',') 'gelesen'
+        Assert-Equal 1 @($c.Problems).Count 'Problem gemeldet'
+        Assert-True ($c.Problems[0] -like "schlecht:*") "betrifft den richtigen Eintrag: $($c.Problems[0])"
+    } finally { Remove-Item -LiteralPath $d -Force -ErrorAction SilentlyContinue }
+}
+
 Write-Host ''
 Write-Host 'Verteiler' -ForegroundColor Cyan
 

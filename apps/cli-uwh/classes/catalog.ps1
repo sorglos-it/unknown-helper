@@ -198,6 +198,11 @@ function ConvertTo-UwhEntry {
         if ($ids.ContainsKey($l) -and $ids[$l] -and -not $alleIds.Contains($ids[$l])) { $alleIds.Add($ids[$l]) }
     }
 
+    # Pakete, die mit dem Hauptpaket kommen und gehen - IrfanView mit seinen Plugins.
+    $with = @(@(Get-UwhField $Data 'with') | Where-Object { $_ } | ForEach-Object { [string]$_ })
+    if ($with.Count -gt 0 -and $provider -notin @('winget', 'msstore')) { throw (T 'catalog.withprovider') }
+    foreach ($i in $with) { if (-not (Test-UwhSafeId $i)) { throw (T 'catalog.badkey' $i) } }
+
     $url = Get-UwhField $Data 'url'
     if ($provider -eq 'url') {
         if (-not (Test-UwhHttpsUrl $url)) { throw (T 'catalog.badurl') }
@@ -240,6 +245,7 @@ function ConvertTo-UwhEntry {
         Provider    = $provider
         Id          = ''
         Ids         = $alleIds.ToArray()
+        With        = $with
         Scope       = $scope
         Url         = [string]$url
         Sha256      = [string](Get-UwhField $Data 'sha256')

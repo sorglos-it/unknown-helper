@@ -94,6 +94,37 @@ function Invoke-UwhWinget {
         if ($da) { $id = $da }
     }
 
+    # Pakete aus 'with' (IrfanView-Plugins) kommen nach dem Hauptpaket und gehen vor ihm.
+    $ids = @($id)
+    if ($Entry.PSObject.Properties['With']) { $ids += @($Entry.With) }
+    if ($Action -eq 'uninstall') { [array]::Reverse($ids) }
+
+    $teile = New-Object System.Collections.Generic.List[object]
+    foreach ($i in $ids) {
+        # Die IrfanView-Plugins stehen nicht in "Programme und Features" - 'winget
+        # upgrade' faende sie nie. 'install' bringt sie wie alles andere auf den neuesten Stand.
+        $aktion = if ($Action -eq 'update' -and $i -ne $id) { 'install' } else { $Action }
+        $r = Invoke-UwhWingetPaket $exe $i $Entry.Scope $aktion $Source
+        if ($r.Status -eq 'fehler' -and $i -ne $id) {
+            $r = New-UwhResult 'fehler' ('{0}: {1}' -f $i, $r.Message)
+        } elseif ($r.Status -eq 'fehler' -and $Action -ne 'uninstall') {
+            return $r   # ohne Hauptpaket haben die mitgelieferten nichts zu suchen
+        }
+        $teile.Add($r)
+    }
+
+    $neustart = @($teile | Where-Object { $_.Reboot }).Count -gt 0
+    $fehler = @($teile | Where-Object { $_.Status -eq 'fehler' })
+    if ($fehler.Count -gt 0) { return New-UwhResult 'fehler' $fehler[0].Message -Reboot:$neustart }
+    if ($neustart) { return New-UwhResult 'ok' (T 'result.reboot') -Reboot }
+    if (@($teile | Where-Object { $_.Status -eq 'ok' }).Count -gt 0) { return New-UwhResult 'ok' '' }
+    return $teile[0]
+}
+
+# Ein einzelnes winget-Paket installieren, aktualisieren oder entfernen.
+function Invoke-UwhWingetPaket {
+    param([string]$Exe, [string]$Id, [string]$Scope, [string]$Action, [string]$Source)
+
     $common = @(
         '--id', $id, '--exact',
         '--source', $Source,
@@ -105,12 +136,12 @@ function Invoke-UwhWinget {
     switch ($Action) {
         'install' {
             $cmd = @('install') + $common + @('--accept-package-agreements')
-            if ($Entry.Scope -eq 'machine') { $cmd += @('--scope', 'machine') }
+            if ($Scope -eq 'machine') { $cmd += @('--scope', 'machine') }
             $r = Invoke-UwhExe $exe $cmd
 
             # Manche Pakete gibt es nur fuer den angemeldeten Benutzer.
             # Deshalb bei jedem Fehlschlag einmal ohne Bereichsangabe nachfassen.
-            if ($r.Code -ne 0 -and $Entry.Scope -eq 'machine') {
+            if ($r.Code -ne 0 -and $Scope -eq 'machine') {
                 Write-UwhLog 'INFO' "${id}: zweiter Versuch ohne --scope machine."
                 $zweiter = Invoke-UwhExe $exe (@('install') + $common + @('--accept-package-agreements'))
                 if ($zweiter.Code -eq 0 -or $zweiter.Code -in $script:UwhRebootCodes) { $r = $zweiter }
