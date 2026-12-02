@@ -19,6 +19,9 @@
 #   reboot       required, wenn danach ein Neustart noetig ist
 #   recommended  true - im Menue vorausgewaehlt
 #   note         Hinweis, der vor der Ausfuehrung angezeigt wird
+#   with         Weitere winget-Pakete, die mit 'id' kommen und gehen (nur winget,
+#                msstore): with: [IrfanSkiljan.IrfanView.PlugIns]
+#   actions      Nur diese Aktionen anbieten, z.B. [install, update]
 #
 # Sprachen: Die Texte ohne Kuerzel sind Englisch und gelten fuer jede Sprache
 # ohne eigene Uebersetzung. Uebersetzt wird mit angehaengtem Kuerzel DE, ES,
@@ -47,10 +50,16 @@
 categories:
   - Essentials
   - Browsers
+  - Office
   - Development
+  - Runtimes
   - 3D printing and CAD
   - Media
+  - ArtCraft
+  - Games
+  - Devices
   - Remote access and network
+  - Virtualization
   - Communication
   - Security
   - Windows features
@@ -170,6 +179,65 @@ scripts:
     provider: winget
     id: Rufus.Rufus
 
+  # Ein Paket mit einem Installer je Sprache: winget nimmt von selbst die
+  # Sprache von Windows, nicht die von uwh. Eigene ids je Sprache gibt es nicht.
+  winrar:
+    name: WinRAR
+    description: Packs and unpacks RAR and ZIP
+    category: Essentials
+    descriptionDE: Packt und entpackt RAR und ZIP
+    categoryDE: Grundausstattung
+    descriptionES: Comprime y extrae RAR y ZIP
+    categoryES: Esenciales
+    descriptionIT: Comprime ed estrae RAR e ZIP
+    categoryIT: Essenziali
+    descriptionFR: Crée et extrait des RAR et ZIP
+    categoryFR: Essentiels
+    provider: winget
+    id: RARLab.WinRAR
+    note: Trial version, paid after 40 days.
+    noteDE: Testversion, nach 40 Tagen kostenpflichtig.
+    noteES: Versión de prueba, de pago tras 40 días.
+    noteIT: Versione di prova, a pagamento dopo 40 giorni.
+    noteFR: Version d'essai, payante après 40 jours.
+
+  # Kein winget-Paket, keine Store-App, kein Installer: nur eine portable EXE
+  # (letzte Fassung 1.3.1.1 von 2016). Das Skript legt sie nach Program Files.
+  # Sie holt Updates still ueber http von windowgrid.net (App_UpdateOnStart,
+  # App_UpdateSilent) und startet sie mit Adminrechten - daher der Hinweis.
+  windowgrid:
+    name: WindowGrid
+    description: Arranges windows on a grid
+    category: Essentials
+    descriptionDE: Ordnet Fenster im Raster an
+    categoryDE: Grundausstattung
+    descriptionES: Ordena ventanas en cuadrícula
+    categoryES: Esenciales
+    descriptionIT: Dispone le finestre a griglia
+    categoryIT: Essenziali
+    descriptionFR: Dispose les fenêtres en grille
+    categoryFR: Essentiels
+    provider: script
+    file: windowgrid.ps1
+    admin: true
+    note: Works only in administrator accounts. Turn off its unsecured auto-update.
+    noteDE: Läuft nur in Administratorkonten. Bitte sein ungesichertes Auto-Update abschalten.
+    noteES: Solo funciona en cuentas de administrador. Desactive su actualización automática insegura.
+    noteIT: Funziona solo negli account amministratore. Disattivare il suo aggiornamento automatico non sicuro.
+    noteFR: Fonctionne uniquement dans les comptes administrateur. Désactivez sa mise à jour automatique non sécurisée.
+    actions:
+      - name: install
+        prompts:
+          - question: Start WindowGrid with Windows?
+            questionDE: WindowGrid mit Windows starten?
+            questionES: ¿Iniciar WindowGrid con Windows?
+            questionIT: Avviare WindowGrid con Windows?
+            questionFR: Démarrer WindowGrid avec Windows ?
+            variable: AUTOSTART
+            type: yesno
+            default: ja
+      - name: uninstall
+
   # ----------------------------------------------------------------
   # Browsers
   # ----------------------------------------------------------------
@@ -227,6 +295,100 @@ scripts:
     categoryFR: Navigateurs
     provider: winget
     id: Brave.Brave
+
+  # ----------------------------------------------------------------
+  # Office
+  # ----------------------------------------------------------------
+
+  libreoffice:
+    name: LibreOffice
+    description: Free office suite
+    category: Office
+    descriptionDE: Kostenloses Office-Paket
+    categoryDE: Büro
+    descriptionES: Suite ofimática gratuita
+    categoryES: Oficina
+    descriptionIT: Suite per ufficio gratuita
+    categoryIT: Ufficio
+    descriptionFR: Suite bureautique gratuite
+    categoryFR: Bureautique
+    provider: winget
+    id: TheDocumentFoundation.LibreOffice
+
+  acrobatreader:
+    name: Adobe Acrobat Reader
+    description: PDF viewer
+    category: Office
+    descriptionDE: PDF-Betrachter
+    categoryDE: Büro
+    descriptionES: Lector de PDF
+    categoryES: Oficina
+    descriptionIT: Visualizzatore PDF
+    categoryIT: Ufficio
+    descriptionFR: Lecteur PDF
+    categoryFR: Bureautique
+    provider: winget
+    id: Adobe.Acrobat.Reader.64-bit
+
+  deepl:
+    name: DeepL
+    description: Translates texts and documents
+    category: Office
+    descriptionDE: Übersetzt Texte und Dokumente
+    categoryDE: Büro
+    descriptionES: Traduce textos y documentos
+    categoryES: Oficina
+    descriptionIT: Traduce testi e documenti
+    categoryIT: Ufficio
+    descriptionFR: Traduit textes et documents
+    categoryFR: Bureautique
+    provider: winget
+    id: DeepL.DeepL
+    note: A free DeepL account is needed to sign in.
+    noteDE: Zum Anmelden ist ein kostenloses DeepL-Konto nötig.
+    noteES: Para iniciar sesión se necesita una cuenta gratuita de DeepL.
+    noteIT: Per accedere serve un account DeepL gratuito.
+    noteFR: Un compte DeepL gratuit est nécessaire pour se connecter.
+
+  phraseexpress:
+    name: PhraseExpress
+    description: Text snippets and autotext
+    category: Office
+    descriptionDE: Textbausteine und Autotext
+    categoryDE: Büro
+    descriptionES: Fragmentos de texto y autotexto
+    categoryES: Oficina
+    descriptionIT: Testi pronti e autotesto
+    categoryIT: Ufficio
+    descriptionFR: Textes types et saisie auto
+    categoryFR: Bureautique
+    provider: winget
+    id: BartelsMedia.PhraseExpress
+    note: Free for private use only. Business use needs a paid license.
+    noteDE: Nur privat kostenlos. Geschäftlich ist eine Lizenz nötig.
+    noteES: Gratis solo para uso privado. El uso profesional requiere licencia.
+    noteIT: Gratuito solo per uso privato. Per uso aziendale serve una licenza.
+    noteFR: Gratuit pour un usage privé. Usage pro : licence payante requise.
+
+  ausweisapp:
+    name: AusweisApp
+    description: German ID card online login
+    category: Office
+    descriptionDE: Online-Personalausweis (eID)
+    categoryDE: Büro
+    descriptionES: DNI alemán online (eID)
+    categoryES: Oficina
+    descriptionIT: Carta d'identità tedesca online
+    categoryIT: Ufficio
+    descriptionFR: Carte d'identité allemande
+    categoryFR: Bureautique
+    provider: winget
+    id: Governikus.AusweisApp
+    note: Needs a card reader or an NFC smartphone.
+    noteDE: Braucht ein Kartenlesegerät oder ein NFC-Smartphone.
+    noteES: Requiere un lector de tarjetas o un móvil NFC.
+    noteIT: Serve un lettore di carte o uno smartphone NFC.
+    noteFR: Nécessite un lecteur de cartes ou un smartphone NFC.
 
   # ----------------------------------------------------------------
   # Development
@@ -322,6 +484,25 @@ scripts:
     provider: winget
     id: Rustlang.Rustup
 
+  # Microsoft-Build: sein winget-Manifest gibt FeatureJavaHome mit, so
+  # stehen java im PATH und JAVA_HOME (das MSI allein setzt nur PATH).
+  # Temurin aendert per ADDLOCAL=ALL auch die JavaSoft-Schluessel von
+  # Oracle Java; Oracle-JDK-Updates sind nur bis 2028 gewerblich frei.
+  jdk:
+    name: Java JDK 25
+    description: Development kit for Java
+    category: Development
+    descriptionDE: Entwicklungspaket für Java
+    categoryDE: Entwicklung
+    descriptionES: Kit de desarrollo para Java
+    categoryES: Desarrollo
+    descriptionIT: Kit di sviluppo per Java
+    categoryIT: Sviluppo
+    descriptionFR: Kit de développement Java
+    categoryFR: Développement
+    provider: winget
+    id: Microsoft.OpenJDK.25
+
   dotnetsdk:
     name: .NET SDK 8
     description: Development kit for .NET
@@ -372,6 +553,75 @@ scripts:
     noteES: Necesita WSL2. Selecciónelo también.
     noteIT: Richiede WSL2. Selezionarlo insieme.
     noteFR: Nécessite WSL2. Sélectionnez-le aussi.
+
+  # ----------------------------------------------------------------
+  # Runtimes
+  # ----------------------------------------------------------------
+
+  # 2005-2013 sind dabei, weil viele aeltere Spiele sie brauchen. Kein
+  # ARM64-Paket: das x64-Paket bringt ARM64 mit. 2005.x86 vor 2005.x64 -
+  # winget haelt die x64-Fassung auch fuer x86 (winget-pkgs #162060) und
+  # liesse x86 sonst womoeglich aus.
+  # Ohne uninstall: Entfernen legte Programme lahm, die sie brauchen.
+  vcredist:
+    name: C++ Runtimes
+    description: For many programs and games
+    category: Runtimes
+    descriptionDE: Für viele Programme und Spiele
+    categoryDE: Laufzeitumgebungen
+    descriptionES: Para muchos programas y juegos
+    categoryES: Entornos de ejecución
+    descriptionIT: Per molti programmi e giochi
+    categoryIT: Ambienti di runtime
+    descriptionFR: Pour les programmes et les jeux
+    categoryFR: Environnements d'exécution
+    provider: winget
+    id: Microsoft.VCRedist.2015+.x64
+    with:
+      - Microsoft.VCRedist.2015+.x86
+      - Microsoft.VCRedist.2013.x86
+      - Microsoft.VCRedist.2013.x64
+      - Microsoft.VCRedist.2012.x86
+      - Microsoft.VCRedist.2012.x64
+      - Microsoft.VCRedist.2010.x86
+      - Microsoft.VCRedist.2010.x64
+      - Microsoft.VCRedist.2008.x86
+      - Microsoft.VCRedist.2008.x64
+      - Microsoft.VCRedist.2005.x86
+      - Microsoft.VCRedist.2005.x64
+    note: Also installs versions 2005-2013, which no longer get security updates.
+    noteDE: Installiert auch die Versionen 2005-2013, die keine Sicherheitsupdates mehr bekommen.
+    noteES: Instala también las versiones 2005-2013, que ya no reciben parches de seguridad.
+    noteIT: Installa anche le versioni 2005-2013, che non ricevono più aggiornamenti di sicurezza.
+    noteFR: Installe aussi les versions 2005-2013, qui ne reçoivent plus de mises à jour de sécurité.
+    actions: [install, update]
+
+  # .NET 8 ist seit 10.11.2026 abgekuendigt, bleibt aber drin: Programme
+  # wechseln nicht von selbst auf eine neue Hauptversion, und z.B. Power
+  # Automate Desktop braucht noch 8. x86 fehlt - winget nimmt die
+  # Architektur des PCs, uwh gibt kein --architecture mit.
+  # Ohne uninstall: Entfernen legte Programme lahm, die sie brauchen.
+  dotnetruntimes:
+    name: .NET Frameworks
+    description: For programs built with .NET
+    category: Runtimes
+    descriptionDE: Für Programme auf .NET-Basis
+    categoryDE: Laufzeitumgebungen
+    descriptionES: Para programas creados con .NET
+    categoryES: Entornos de ejecución
+    descriptionIT: Per programmi basati su .NET
+    categoryIT: Ambienti di runtime
+    descriptionFR: Pour les programmes .NET
+    categoryFR: Environnements d'exécution
+    provider: winget
+    id: Microsoft.DotNet.DesktopRuntime.10
+    with: [Microsoft.DotNet.DesktopRuntime.8, Microsoft.DotNet.DesktopRuntime.11]
+    note: Also installs .NET 8, which no longer gets security updates.
+    noteDE: Installiert auch .NET 8, das keine Sicherheitsupdates mehr bekommt.
+    noteES: Instala también .NET 8, que ya no recibe parches de seguridad.
+    noteIT: Installa anche .NET 8, che non riceve più aggiornamenti di sicurezza.
+    noteFR: Installe aussi .NET 8, qui ne reçoit plus de mises à jour de sécurité.
+    actions: [install, update]
 
   # ----------------------------------------------------------------
   # 3D printing and CAD
@@ -451,6 +701,52 @@ scripts:
     categoryFR: Impression 3D et CAO
     provider: winget
     id: FreeCAD.FreeCAD
+
+  # Nicht ueber winget (Autodesk.Fusion): das Manifest installiert mit --globalinstall
+  # fuer alle Benutzer, und so legt Fusion keinen Eintrag unter "Installierte Apps" an -
+  # weder uwh noch winget oder Windows finden es danach wieder. Das Skript installiert
+  # wie autodesk.com fuer den Benutzer; Updates holt sich Fusion selbst.
+  fusion:
+    name: Autodesk Fusion
+    description: 3D design (CAD/CAM)
+    category: 3D printing and CAD
+    descriptionDE: 3D-Konstruktion (CAD/CAM)
+    categoryDE: 3D-Druck und CAD
+    descriptionES: Diseño 3D (CAD/CAM)
+    categoryES: Impresión 3D y CAD
+    descriptionIT: Progettazione 3D (CAD/CAM)
+    categoryIT: Stampa 3D e CAD
+    descriptionFR: Conception 3D (CAO/FAO)
+    categoryFR: Impression 3D et CAO
+    provider: script
+    file: fusion.ps1
+    admin: false
+    note: Needs an Autodesk account. Free for private use only, business use is paid.
+    noteDE: Braucht ein Autodesk-Konto. Nur privat kostenlos, geschäftlich kostenpflichtig.
+    noteES: Necesita una cuenta de Autodesk. Gratis solo para uso privado; el uso profesional es de pago.
+    noteIT: Richiede un account Autodesk. Gratuito solo per uso privato; l'uso aziendale è a pagamento.
+    noteFR: Nécessite un compte Autodesk. Gratuit pour un usage privé, payant pour un usage pro.
+    actions: [install, uninstall]
+
+  easyeda:
+    name: EasyEDA Pro
+    description: Circuit and PCB design
+    category: 3D printing and CAD
+    descriptionDE: Schaltplan- und Platinenentwurf
+    categoryDE: 3D-Druck und CAD
+    descriptionES: Diseño de circuitos y PCB
+    categoryES: Impresión 3D y CAD
+    descriptionIT: Progettazione circuiti e PCB
+    categoryIT: Stampa 3D e CAD
+    descriptionFR: Conception de circuits et PCB
+    categoryFR: Impression 3D et CAO
+    provider: winget
+    id: JLC.EasyEDA.Pro
+    note: Needs a free EasyEDA account to activate.
+    noteDE: Braucht zum Aktivieren ein kostenloses EasyEDA-Konto.
+    noteES: Necesita una cuenta gratuita de EasyEDA para activarse.
+    noteIT: Richiede un account EasyEDA gratuito per l'attivazione.
+    noteFR: Nécessite un compte EasyEDA gratuit pour l'activation.
 
   # ----------------------------------------------------------------
   # Media
@@ -562,6 +858,470 @@ scripts:
     provider: winget
     id: HandBrake.HandBrake
 
+  # Die PlugIns legen keinen Eintrag unter Programme und Features an - winget
+  # sieht sie nie als installiert, upgrade und uninstall finden sie nicht.
+  # Sprachpakete (Deutsch usw.) gibt es nicht in winget.
+  irfanview:
+    name: IrfanView
+    description: Image viewer with plugins
+    category: Media
+    descriptionDE: Bildbetrachter mit Plugins
+    categoryDE: Medien
+    descriptionES: Visor de imágenes con plugins
+    categoryES: Multimedia
+    descriptionIT: Visualizza immagini con plugin
+    categoryIT: Multimedia
+    descriptionFR: Visionneuse d'images et plugins
+    categoryFR: Multimédia
+    provider: winget
+    id: IrfanSkiljan.IrfanView
+    with: [IrfanSkiljan.IrfanView.PlugIns]
+
+  lightshot:
+    name: Lightshot
+    description: Screenshot tool
+    category: Media
+    descriptionDE: Screenshots aufnehmen
+    categoryDE: Medien
+    descriptionES: Capturas de pantalla
+    categoryES: Multimedia
+    descriptionIT: Cattura lo schermo
+    categoryIT: Multimedia
+    descriptionFR: Captures d'écran
+    categoryFR: Multimédia
+    provider: winget
+    id: Skillbrains.Lightshot
+
+  # ----------------------------------------------------------------
+  # ArtCraft
+  # ----------------------------------------------------------------
+
+  gridcraft:
+    name: GridCraft
+    description: Spreadsheet like Excel
+    category: ArtCraft
+    descriptionDE: Tabellenkalkulation wie Excel
+    categoryDE: ArtCraft
+    descriptionES: Hoja de cálculo como Excel
+    categoryES: ArtCraft
+    descriptionIT: Foglio di calcolo come Excel
+    categoryIT: ArtCraft
+    descriptionFR: Tableur comme Excel
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.GridCraft
+
+  wordcraft:
+    name: WordCraft
+    description: Word processor like Word
+    category: ArtCraft
+    descriptionDE: Textverarbeitung wie Word
+    categoryDE: ArtCraft
+    descriptionES: Procesador de texto como Word
+    categoryES: ArtCraft
+    descriptionIT: Elaboratore di testi come Word
+    categoryIT: ArtCraft
+    descriptionFR: Traitement de texte comme Word
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.WordCraft
+
+  pdfcraft:
+    name: PdfCraft
+    description: PDF reader and editor
+    category: ArtCraft
+    descriptionDE: PDFs lesen und bearbeiten
+    categoryDE: ArtCraft
+    descriptionES: Lee y edita PDF
+    categoryES: ArtCraft
+    descriptionIT: Legge e modifica PDF
+    categoryIT: ArtCraft
+    descriptionFR: Lire et modifier des PDF
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.PdfCraft
+
+  artcraft:
+    name: ArtCraft
+    description: AI image and video maker
+    category: ArtCraft
+    descriptionDE: Bilder und Videos mit KI
+    categoryDE: ArtCraft
+    descriptionES: Imágenes y vídeos con IA
+    categoryES: ArtCraft
+    descriptionIT: Immagini e video con IA
+    categoryIT: ArtCraft
+    descriptionFR: Images et vidéos avec l'IA
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.ArtCraft
+
+  cadcraft:
+    name: CADCraft
+    description: CAD drawing like AutoCAD
+    category: ArtCraft
+    descriptionDE: CAD-Zeichnen wie AutoCAD
+    categoryDE: ArtCraft
+    descriptionES: Dibujo CAD como AutoCAD
+    categoryES: ArtCraft
+    descriptionIT: Disegno CAD come AutoCAD
+    categoryIT: ArtCraft
+    descriptionFR: Dessin CAO comme AutoCAD
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.CadCraft
+
+  craftanything:
+    name: Craft Anything
+    description: AI rebuilds sites and apps
+    category: ArtCraft
+    descriptionDE: KI baut Seiten und Apps nach
+    categoryDE: ArtCraft
+    descriptionES: La IA recrea webs y apps
+    categoryES: ArtCraft
+    descriptionIT: L'IA ricrea siti e app
+    categoryIT: ArtCraft
+    descriptionFR: L'IA recrée sites et applis
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.CraftAnything
+
+  deckcraft:
+    name: DeckCraft
+    description: Presentations like PowerPoint
+    category: ArtCraft
+    descriptionDE: Präsentationen wie PowerPoint
+    categoryDE: ArtCraft
+    descriptionES: Presentaciones como PowerPoint
+    categoryES: ArtCraft
+    descriptionIT: Presentazioni come PowerPoint
+    categoryIT: ArtCraft
+    descriptionFR: Présentations comme PowerPoint
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.DeckCraft
+
+  designcraft:
+    name: DesignCraft
+    description: Page layout like InDesign
+    category: ArtCraft
+    descriptionDE: Seitenlayout wie InDesign
+    categoryDE: ArtCraft
+    descriptionES: Maquetación como InDesign
+    categoryES: ArtCraft
+    descriptionIT: Impaginazione come InDesign
+    categoryIT: ArtCraft
+    descriptionFR: Mise en page comme InDesign
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.DesignCraft
+
+  effectcraft:
+    name: EffectCraft
+    description: Motion graphics and effects
+    category: ArtCraft
+    descriptionDE: Bewegtgrafik und Effekte
+    categoryDE: ArtCraft
+    descriptionES: Gráficos animados y efectos
+    categoryES: ArtCraft
+    descriptionIT: Grafica animata ed effetti
+    categoryIT: ArtCraft
+    descriptionFR: Animation graphique, effets
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.EffectCraft
+
+  filmcraft:
+    name: FilmCraft
+    description: Video editing like Premiere
+    category: ArtCraft
+    descriptionDE: Videoschnitt wie Premiere
+    categoryDE: ArtCraft
+    descriptionES: Edición de vídeo tipo Premiere
+    categoryES: ArtCraft
+    descriptionIT: Montaggio video come Premiere
+    categoryIT: ArtCraft
+    descriptionFR: Montage vidéo comme Premiere
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.FilmCraft
+
+  lightcraft:
+    name: LightCraft
+    description: Photo library and RAW editing
+    category: ArtCraft
+    descriptionDE: Fotos verwalten, RAW entwickeln
+    categoryDE: ArtCraft
+    descriptionES: Gestiona y revela fotos RAW
+    categoryES: ArtCraft
+    descriptionIT: Gestisce e sviluppa foto RAW
+    categoryIT: ArtCraft
+    descriptionFR: Gère et développe les photos
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.LightCraft
+
+  materialcraft:
+    name: MaterialCraft
+    description: Material designer for 3D
+    category: ArtCraft
+    descriptionDE: Materialien für 3D gestalten
+    categoryDE: ArtCraft
+    descriptionES: Diseña materiales para 3D
+    categoryES: ArtCraft
+    descriptionIT: Crea materiali per il 3D
+    categoryIT: ArtCraft
+    descriptionFR: Crée des matériaux pour la 3D
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.MaterialCraft
+
+  photocraft:
+    name: PhotoCraft
+    description: Image editing like Photoshop
+    category: ArtCraft
+    descriptionDE: Bildbearbeitung wie Photoshop
+    categoryDE: ArtCraft
+    descriptionES: Editor de fotos como Photoshop
+    categoryES: ArtCraft
+    descriptionIT: Editor di foto come Photoshop
+    categoryIT: ArtCraft
+    descriptionFR: Retouche photo comme Photoshop
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.PhotoCraft
+
+  soundcraft:
+    name: SoundCraft
+    description: Audio recording and mixing
+    category: ArtCraft
+    descriptionDE: Audio aufnehmen und mischen
+    categoryDE: ArtCraft
+    descriptionES: Grabación y mezcla de audio
+    categoryES: ArtCraft
+    descriptionIT: Registra e mixa audio
+    categoryIT: ArtCraft
+    descriptionFR: Enregistre et mixe l'audio
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.SoundCraft
+
+  texturecraft:
+    name: TextureCraft
+    description: 3D texture painting
+    category: ArtCraft
+    descriptionDE: 3D-Texturen malen
+    categoryDE: ArtCraft
+    descriptionES: Pintura de texturas 3D
+    categoryES: ArtCraft
+    descriptionIT: Pittura di texture 3D
+    categoryIT: ArtCraft
+    descriptionFR: Peinture de textures 3D
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.TextureCraft
+
+  vectorcraft:
+    name: VectorCraft
+    description: Vector art like Illustrator
+    category: ArtCraft
+    descriptionDE: Vektorgrafik wie Illustrator
+    categoryDE: ArtCraft
+    descriptionES: Ilustración vectorial
+    categoryES: ArtCraft
+    descriptionIT: Grafica vettoriale
+    categoryIT: ArtCraft
+    descriptionFR: Illustration vectorielle
+    categoryFR: ArtCraft
+    provider: winget
+    id: ArtCraft.VectorCraft
+
+  # ----------------------------------------------------------------
+  # Games
+  # ----------------------------------------------------------------
+
+  steam:
+    name: Steam
+    description: Game store and platform
+    category: Games
+    descriptionDE: Spieleplattform von Valve
+    categoryDE: Spiele
+    descriptionES: Plataforma de juegos
+    categoryES: Juegos
+    descriptionIT: Piattaforma di giochi
+    categoryIT: Giochi
+    descriptionFR: Plateforme de jeux
+    categoryFR: Jeux
+    provider: winget
+    id: Valve.Steam
+    note: A free Steam account is needed to play.
+    noteDE: Zum Spielen ist ein kostenloses Steam-Konto nötig.
+    noteES: Para jugar se necesita una cuenta de Steam gratuita.
+    noteIT: Per giocare serve un account Steam gratuito.
+    noteFR: Un compte Steam gratuit est nécessaire pour jouer.
+
+  epicgames:
+    name: Epic Games Launcher
+    description: Game store and launcher
+    category: Games
+    descriptionDE: Spiele-Store und Launcher
+    categoryDE: Spiele
+    descriptionES: Tienda y lanzador de juegos
+    categoryES: Juegos
+    descriptionIT: Negozio e launcher di giochi
+    categoryIT: Giochi
+    descriptionFR: Boutique et lanceur de jeux
+    categoryFR: Jeux
+    provider: winget
+    id: EpicGames.EpicGamesLauncher
+    note: A free Epic Games account is needed.
+    noteDE: Ein kostenloses Epic-Games-Konto ist nötig.
+    noteES: Se necesita una cuenta de Epic Games gratuita.
+    noteIT: Serve un account Epic Games gratuito.
+    noteFR: Un compte Epic Games gratuit est nécessaire.
+
+  goggalaxy:
+    name: GOG Galaxy
+    description: Game store and launcher
+    category: Games
+    descriptionDE: Spiele-Store und Launcher
+    categoryDE: Spiele
+    descriptionES: Tienda y lanzador de juegos
+    categoryES: Juegos
+    descriptionIT: Negozio e launcher di giochi
+    categoryIT: Giochi
+    descriptionFR: Boutique et lanceur de jeux
+    categoryFR: Jeux
+    provider: winget
+    id: GOG.Galaxy
+    note: A free GOG account is needed.
+    noteDE: Ein kostenloses GOG-Konto ist nötig.
+    noteES: Se necesita una cuenta de GOG gratuita.
+    noteIT: Serve un account GOG gratuito.
+    noteFR: Un compte GOG gratuit est nécessaire.
+
+  eaapp:
+    name: EA app
+    description: Game store and launcher
+    category: Games
+    descriptionDE: Spiele-Store und Launcher
+    categoryDE: Spiele
+    descriptionES: Tienda y lanzador de juegos
+    categoryES: Juegos
+    descriptionIT: Negozio e launcher di giochi
+    categoryIT: Giochi
+    descriptionFR: Boutique et lanceur de jeux
+    categoryFR: Jeux
+    provider: winget
+    id: ElectronicArts.EADesktop
+    note: A free EA account is needed.
+    noteDE: Ein kostenloses EA-Konto ist nötig.
+    noteES: Se necesita una cuenta de EA gratuita.
+    noteIT: Serve un account EA gratuito.
+    noteFR: Un compte EA gratuit est nécessaire.
+
+  ubisoftconnect:
+    name: Ubisoft Connect
+    description: Game store and launcher
+    category: Games
+    descriptionDE: Spiele-Store und Launcher
+    categoryDE: Spiele
+    descriptionES: Tienda y lanzador de juegos
+    categoryES: Juegos
+    descriptionIT: Negozio e launcher di giochi
+    categoryIT: Giochi
+    descriptionFR: Boutique et lanceur de jeux
+    categoryFR: Jeux
+    provider: winget
+    id: Ubisoft.Connect
+    note: A free Ubisoft account is needed.
+    noteDE: Ein kostenloses Ubisoft-Konto ist nötig.
+    noteES: Se necesita una cuenta de Ubisoft gratuita.
+    noteIT: Serve un account Ubisoft gratuito.
+    noteFR: Un compte Ubisoft gratuit est nécessaire.
+
+  # Das winget-Paket Blizzard.BattleNet verlangt einen Zielordner (--location)
+  # und bricht mit --disable-interactivity ab. Der Store-Eintrag stammt von
+  # Blizzard und installiert still. Er nennt keinen Bereich: der Versuch mit
+  # --scope machine findet keinen Installer, der zweite ohne laeuft durch.
+  battlenet:
+    name: Battle.net
+    description: Game store and launcher
+    category: Games
+    descriptionDE: Spiele-Store und Launcher
+    categoryDE: Spiele
+    descriptionES: Tienda y lanzador de juegos
+    categoryES: Juegos
+    descriptionIT: Negozio e launcher di giochi
+    categoryIT: Giochi
+    descriptionFR: Boutique et lanceur de jeux
+    categoryFR: Jeux
+    provider: msstore
+    id: XPDM5VSMTKQLBJ
+    note: A free Battle.net account is needed.
+    noteDE: Ein kostenloses Battle.net-Konto ist nötig.
+    noteES: Se necesita una cuenta de Battle.net gratuita.
+    noteIT: Serve un account Battle.net gratuito.
+    noteFR: Un compte Battle.net gratuit est nécessaire.
+
+  # ----------------------------------------------------------------
+  # Devices
+  # ----------------------------------------------------------------
+
+  logitechghub:
+    name: Logitech G HUB
+    description: Set up Logitech G devices
+    category: Devices
+    descriptionDE: Logitech-G-Geräte einrichten
+    categoryDE: Geräte
+    descriptionES: Configura dispositivos Logitech
+    categoryES: Dispositivos
+    descriptionIT: Configura dispositivi Logitech
+    categoryIT: Dispositivi
+    descriptionFR: Régler les appareils Logitech
+    categoryFR: Périphériques
+    provider: winget
+    id: Logitech.GHUB
+
+  # Razers Installer laeuft nicht still: Das winget-Paket (exe) hat keine
+  # InstallerSwitches, winget startet ihn also ohne Schalter - er zeigt sein
+  # Fenster und wartet auf einen Klick. Daher der Hinweis. Synapse 3 ist seit
+  # Februar 2026 eingestellt, Synapse 4 kann auch dessen Geraete.
+  razersynapse:
+    name: Razer Synapse 4
+    description: Configures Razer devices
+    category: Devices
+    descriptionDE: Stellt Razer-Geräte ein
+    categoryDE: Geräte
+    descriptionES: Configura dispositivos Razer
+    categoryES: Dispositivos
+    descriptionIT: Configura i dispositivi Razer
+    categoryIT: Dispositivi
+    descriptionFR: Configure les appareils Razer
+    categoryFR: Périphériques
+    provider: winget
+    id: RazerInc.RazerInstaller.Synapse4
+    note: Opens Razer's installer. Please click Install there.
+    noteDE: Öffnet den Razer-Installer. Bitte dort Installieren klicken.
+    noteES: Abre el instalador de Razer. Pulse allí Instalar.
+    noteIT: Apre l'installer di Razer. Fare clic su Installa.
+    noteFR: Ouvre l'installateur Razer. Cliquez sur Installer.
+
+  streamdeck:
+    name: Elgato Stream Deck
+    description: Software for Elgato key pads
+    category: Devices
+    descriptionDE: Software für Elgato-Tasten
+    categoryDE: Geräte
+    descriptionES: Software para teclados Elgato
+    categoryES: Dispositivos
+    descriptionIT: Software per tastiere Elgato
+    categoryIT: Dispositivi
+    descriptionFR: Logiciel pour claviers Elgato
+    categoryFR: Périphériques
+    provider: winget
+    id: Elgato.StreamDeck
+
   # ----------------------------------------------------------------
   # Remote access and network
   # ----------------------------------------------------------------
@@ -655,6 +1415,37 @@ scripts:
     categoryFR: Accès distant et réseau
     provider: winget
     id: Famatech.AdvancedIPScanner
+
+  # ----------------------------------------------------------------
+  # Virtualization
+  # ----------------------------------------------------------------
+
+  # Seit Mai 2024 kein winget-Paket mehr: Broadcom gibt den Installer nur nach
+  # Anmeldung heraus, die Adressen verfallen. Das Skript installiert, was der
+  # Nutzer selbst nach Downloads geladen hat. Den Workstation Player gibt es
+  # nicht mehr - die kostenlose Pro ersetzt ihn.
+  vmwareworkstation:
+    name: VMware Workstation Pro
+    description: Virtual machines on the PC
+    category: Virtualization
+    descriptionDE: Virtuelle Maschinen auf dem PC
+    categoryDE: Virtualisierung
+    descriptionES: Máquinas virtuales en el PC
+    categoryES: Virtualización
+    descriptionIT: Macchine virtuali sul PC
+    categoryIT: Virtualizzazione
+    descriptionFR: Machines virtuelles sur le PC
+    categoryFR: Virtualisation
+    provider: script
+    file: vmwareworkstation.ps1
+    admin: true
+    reboot: required
+    note: Download the installer from support.broadcom.com (free account) to Downloads first.
+    noteDE: Vorher den Installer von support.broadcom.com (kostenloses Konto) nach Downloads laden.
+    noteES: Antes descargue el instalador de support.broadcom.com (cuenta gratuita) en Descargas.
+    noteIT: Prima scaricare l'installer da support.broadcom.com (account gratuito) in Download.
+    noteFR: Téléchargez d'abord l'installeur sur support.broadcom.com (compte gratuit) dans Téléchargements.
+    actions: [install, uninstall]
 
   # ----------------------------------------------------------------
   # Communication
@@ -772,6 +1563,43 @@ scripts:
     categoryFR: Sécurité
     provider: winget
     id: IDRIX.VeraCrypt
+
+  gpg4win:
+    name: Gpg4win
+    description: Encrypt files and emails
+    category: Security
+    descriptionDE: Dateien und Mails verschlüsseln
+    categoryDE: Sicherheit
+    descriptionES: Cifra archivos y correos
+    categoryES: Seguridad
+    descriptionIT: Cifra file ed e-mail
+    categoryIT: Sicurezza
+    descriptionFR: Chiffre fichiers et e-mails
+    categoryFR: Sécurité
+    provider: winget
+    id: GnuPG.Gpg4win
+
+  # winget kennt nur den Online-Installer (laut Manifest Antivirus Free): ein exe
+  # ohne stille Schalter - er wartet auf Klicks, daher der Hinweis.
+  bitdefender:
+    name: Bitdefender Antivirus
+    description: Free virus protection
+    category: Security
+    descriptionDE: Kostenloser Virenschutz
+    categoryDE: Sicherheit
+    descriptionES: Antivirus gratuito
+    categoryES: Seguridad
+    descriptionIT: Antivirus gratuito
+    categoryIT: Sicurezza
+    descriptionFR: Antivirus gratuit
+    categoryFR: Sécurité
+    provider: winget
+    id: Bitdefender.Bitdefender
+    note: Needs clicks during setup and a Bitdefender account.
+    noteDE: Braucht Klicks bei der Installation und ein Bitdefender-Konto.
+    noteES: Necesita clics al instalar y una cuenta de Bitdefender.
+    noteIT: Richiede clic durante l'installazione e un account Bitdefender.
+    noteFR: Nécessite des clics à l'installation et un compte Bitdefender.
 
   # ----------------------------------------------------------------
   # Windows features

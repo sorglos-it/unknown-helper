@@ -29,9 +29,9 @@ $fehler = New-Object System.Collections.Generic.List[string]
 Write-Host ''
 Write-Host 'Kennungen' -ForegroundColor Cyan
 
-# --- winget und Microsoft Store - jede Kennung, auch die je Sprache ---
+# --- winget und Microsoft Store - jede Kennung, auch die je Sprache und aus 'with' ---
 foreach ($e in @($catalog.Entries | Where-Object { $_.Provider -in @('winget', 'msstore') })) {
-    foreach ($id in @($e.Ids)) {
+    foreach ($id in @($e.Ids) + @($e.With)) {
         $null = & $exe show --id $id --exact --source $e.Provider `
                             --disable-interactivity --accept-source-agreements 2>&1
         if ($LASTEXITCODE -eq 0) {

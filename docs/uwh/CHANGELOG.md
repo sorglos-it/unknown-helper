@@ -1,5 +1,25 @@
 # Changelog
 
+## Unveröffentlicht – 2026-12-02
+
+- Katalog: 42 neue Programme und sechs neue Kategorien (Büro,
+  Laufzeitumgebungen, ArtCraft, Spiele, Geräte, Virtualisierung). Darunter
+  LibreOffice, Acrobat Reader, DeepL, PhraseExpress, AusweisApp, Java JDK 25,
+  .NET- und C++-Laufzeiten, IrfanView mit Plugins, Lightshot, WinRAR,
+  WindowGrid, Autodesk Fusion, EasyEDA Pro, alle 16 ArtCraft-Programme
+  (GridCraft, WordCraft, PdfCraft …), Steam, Epic Games, GOG Galaxy, EA app,
+  Ubisoft Connect, Battle.net, Stream Deck, Razer Synapse 4, Logitech G HUB,
+  VMware Workstation Pro, Gpg4win und Bitdefender.
+- Neues Katalogfeld `with`: Weitere winget-Pakete kommen und gehen mit dem
+  Hauptpaket (IrfanView-Plugins, ältere .NET- und C++-Laufzeiten). Beim
+  Aktualisieren werden sie neu installiert, weil `winget upgrade` die
+  IrfanView-Plugins nicht sieht.
+- VMware Workstation Pro gibt es nicht mehr über winget. uwh installiert den
+  Installer, den man selbst bei Broadcom nach „Downloads“ geladen hat, und nur
+  mit gültiger Signatur.
+- .NET- und C++-Laufzeiten lassen sich über uwh nicht entfernen, weil andere
+  Programme sie brauchen.
+
 ## 0.2.1 – 2026-09-22
 
 - Behoben: Was im Menü angehakt wurde, ging verloren – installiert wurde nur die
