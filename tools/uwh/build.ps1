@@ -3,10 +3,11 @@
 
         powershell -ExecutionPolicy Bypass -File tools\uwh\build.ps1
 
-    Ergebnis: dist\uwh-<version>.zip - der Stand des letzten Commits, maximal
-    komprimiert, oben ein Ordner uwh-<version>\ wie im Archiv von GitHub. Damit
-    geht es auch als Quelle fuer eine Einrichtung ohne Internet:
-        .\tools\install.ps1 -Quelle dist\uwh-<version>.zip
+    Ergebnis: dist\uwh-<version>.zip - der Stand des letzten Commits, nur die
+    Teile von uwh, maximal komprimiert, oben ein Ordner uwh-<version>\ wie im
+    Archiv von GitHub. Damit geht es auch als Quelle fuer eine Einrichtung ohne
+    Internet:
+        .\tools\uwh\install.ps1 -Quelle dist\uwh-<version>.zip
 
     Die Pruefung der Paketkennungen braucht Internet und laeuft extra:
         powershell -ExecutionPolicy Bypass -File apps\cli-uwh\tests\online.tests.ps1
@@ -72,7 +73,10 @@ try {
     # git archive schreibt die Zeilenenden wie im Arbeitsbaum (.gitattributes):
     # uwh.cmd und die Skripte behalten CRLF.
     $tar = Join-Path $tmp 'uwh.tar'
-    & git -C $stamm archive --format=tar --prefix="uwh-$version/" -o $tar HEAD
+    # Nur was uwh braucht: ulh mit seinen yq-Programmen fuer Linux waere sonst
+    # 99 % des Archivs (gemessen bei 0.3.0.0: 20,5 von 20,7 MB).
+    & git -C $stamm archive --format=tar --prefix="uwh-$version/" -o $tar HEAD `
+        apps/cli-uwh tools/uwh docs/uwh README.md CHANGELOG.md LICENSE
     if ($LASTEXITCODE -ne 0) { throw 'git archive ist fehlgeschlagen.' }
     & tar.exe -xf $tar -C $tmp
     if ($LASTEXITCODE -ne 0) { throw 'Das Auspacken ist fehlgeschlagen.' }
