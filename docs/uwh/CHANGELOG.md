@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht – 2026-12-02
+## 0.3.0.0 – 2026-12-02
 
 - Katalog: 42 neue Programme und sechs neue Kategorien (Büro,
   Laufzeitumgebungen, ArtCraft, Spiele, Geräte, Virtualisierung). Darunter
@@ -19,6 +19,9 @@
   mit gültiger Signatur.
 - .NET- und C++-Laufzeiten lassen sich über uwh nicht entfernen, weil andere
   Programme sie brauchen.
+- Versionsnummer mit vier Stellen: auf 0.2.1 folgt 0.3.0.0.
+- README auch auf Deutsch, Französisch, Italienisch und Spanisch
+  (`docs/uwh/<sprache>/README.md`).
 
 ## 0.2.1 – 2026-09-22
 

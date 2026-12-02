@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../../LICENSE)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=6CDEVZGJWTNQQ)
 
+**English** · [Deutsch](de/README.md) · [Français](fr/README.md) · [Italiano](it/README.md) · [Español](es/README.md)
+
 Pick software for Windows and install it in one go. The selection can be
 saved as a profile and repeated on the next PC.
 The Windows counterpart of [ulh](../ulh/README.md).
@@ -32,7 +34,7 @@ Windows. `L` switches the language, and uwh remembers the choice.
 
 ```text
 +============================================================================+
-|  uwh - unknown windows helper                                      v0.2.1  |
+|  uwh - unknown windows helper                                    v0.3.0.0  |
 +============================================================================+
 |  What should be installed?                                                 |
 +============================================================================+

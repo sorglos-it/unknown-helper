@@ -15,7 +15,7 @@ docs/ulh/**     text=auto eol=lf
 apps/cli-uwh/**/*.yaml    text eol=crlf
 apps/cli-uwh/**/*.md      text eol=crlf
 apps/cli-uwh/**/*.example text eol=crlf
-docs/uwh/*.md             text eol=crlf
+docs/uwh/**/*.md          text eol=crlf
 
 LICENSE     text eol=lf
 **/VERSION  text eol=lf

@@ -414,6 +414,7 @@ Test-Case 'Versionsvergleich fuer die Selbstaktualisierung' {
     Assert-True (Test-UwhNewer '0.1.10' '0.1.9')     'wird als Zahl verglichen, nicht als Text'
     Assert-True (-not (Test-UwhNewer '0.1.0' '0.1.0')) 'gleich ist kein Update'
     Assert-True (-not (Test-UwhNewer '0.1.0' '0.2.0')) 'aelter ist kein Update'
+    Assert-True (Test-UwhNewer '0.3.0.0' '0.2.1')    'vier Stellen folgen auf drei'
 }
 
 Test-Case 'Unbrauchbare Versionsangabe loest kein Update aus' {
@@ -425,7 +426,7 @@ Test-Case 'Unbrauchbare Versionsangabe loest kein Update aus' {
 
 Test-Case 'Die eigene VERSION ist lesbar und gueltig' {
     $v = Get-UwhLocalVersion
-    Assert-True ($v -match '^\d+\.\d+\.\d+$') "VERSION ist '$v', erwartet wird z.B. 0.1.0"
+    Assert-True ($v -match '^\d+\.\d+\.\d+\.\d+$') "VERSION ist '$v', erwartet werden vier Zahlen wie 0.3.0.0"
     Assert-True ($v -eq $v.Trim()) 'keine Leerzeichen drumherum'
     Assert-True (Test-UwhNewer '99.0.0' $v) 'laesst sich vergleichen'
 }
