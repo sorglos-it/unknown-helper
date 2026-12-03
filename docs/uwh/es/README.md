@@ -10,6 +10,8 @@ Elige software para Windows e instálalo todo de una vez. La selección se puede
 guardar como perfil y repetir en el siguiente PC.
 El equivalente para Windows de [ulh](../../ulh/README.md).
 
+**Documentación completa** en español: [index.md](index.md) – otros idiomas: [../index.md](../index.md).
+
 | Carpeta | Propósito | Lenguaje | Inicio | Compilación |
 |---|---|---|---|---|
 | `apps/cli-uwh` | elegir e instalar software | PowerShell 5.1 | `apps\cli-uwh\uwh.cmd` | `tools\uwh\build.ps1` (pruebas + zip de la versión) |

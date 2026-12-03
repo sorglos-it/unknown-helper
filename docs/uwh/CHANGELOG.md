@@ -1,5 +1,11 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Vollständige Dokumentation in fünf Sprachen (`docs/uwh/<sprache>/`):
+  Einrichtung, Bedienung, alle Einstellungen, Funktionsweise, jede Meldung mit
+  Ursache und Abhilfe, Entwicklung. Die READMEs verweisen darauf.
+
 ## 0.3.0.0 – 2026-12-02
 
 - Katalog: 42 neue Programme und sechs neue Kategorien (Büro,

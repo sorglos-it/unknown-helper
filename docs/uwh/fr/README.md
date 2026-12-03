@@ -10,6 +10,8 @@ Choisissez des logiciels pour Windows et installez-les en une seule fois. La
 sélection peut être enregistrée comme profil et rejouée sur le PC suivant.
 L'équivalent Windows de [ulh](../../ulh/README.md).
 
+**Documentation complète** en français : [index.md](index.md) – autres langues : [../index.md](../index.md).
+
 | Dossier | Rôle | Langage | Démarrage | Construction |
 |---|---|---|---|---|
 | `apps/cli-uwh` | choisir et installer des logiciels | PowerShell 5.1 | `apps\cli-uwh\uwh.cmd` | `tools\uwh\build.ps1` (tests + archive de la version) |
