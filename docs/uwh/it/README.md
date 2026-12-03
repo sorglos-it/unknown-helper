@@ -10,6 +10,8 @@ Scegliere software per Windows e installarlo in un colpo solo. La selezione si
 può salvare come profilo e ripetere sul PC successivo.
 La controparte per Windows di [ulh](../../ulh/README.md).
 
+**Documentazione completa** in italiano: [index.md](index.md) – altre lingue: [../index.md](../index.md).
+
 | Cartella | Scopo | Linguaggio | Avvio | Build |
 |---|---|---|---|---|
 | `apps/cli-uwh` | scegliere e installare software | PowerShell 5.1 | `apps\cli-uwh\uwh.cmd` | `tools\uwh\build.ps1` (test + archivio della release) |

@@ -10,6 +10,8 @@ Software für Windows auswählen und in einem Rutsch installieren. Die Auswahl
 lässt sich als Profil speichern und auf dem nächsten PC wiederholen.
 Das Gegenstück für Windows zu [ulh](../../ulh/README.md).
 
+**Vollständige Dokumentation** auf Deutsch: [index.md](index.md) – andere Sprachen: [../index.md](../index.md).
+
 | Ordner | Zweck | Sprache | Start | Bauen |
 |---|---|---|---|---|
 | `apps/cli-uwh` | Software auswählen und installieren | PowerShell 5.1 | `apps\cli-uwh\uwh.cmd` | `tools\uwh\build.ps1` (Tests + Release-Zip) |
