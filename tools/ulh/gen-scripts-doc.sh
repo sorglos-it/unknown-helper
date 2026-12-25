@@ -5,7 +5,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 catalog="${root}/apps/cli-ulh/assets/catalog.yaml"
-out="${root}/docs/scripts.md"
+out="${root}/docs/ulh/scripts.md"
 version="$(tr -d '[:space:]' < "${root}/apps/cli-ulh/VERSION")"
 
 case "$(uname -m)" in

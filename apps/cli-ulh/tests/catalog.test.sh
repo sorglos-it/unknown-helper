@@ -30,3 +30,8 @@ check "catalog has scripts (${#names[@]})" test "${#names[@]}" -gt 0
 check "every catalog entry has its script" test "$missing" = 0
 check "every script has a catalog entry" test "$orphans" = 0
 check "every script answers an unknown action (exit 1)" test "$bad" = 0
+
+# The docs link to docs/ulh/scripts.md, so the generator has to write that file
+rm "${ULH}/docs/ulh/scripts.md"
+bash "${ULH}/tools/ulh/gen-scripts-doc.sh" > /dev/null
+check "script list is written to docs/ulh/scripts.md" test -s "${ULH}/docs/ulh/scripts.md"
