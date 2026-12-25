@@ -6,7 +6,7 @@
 # never entered - prints "passed: 0  failed: 0" and exits 0. The exit code
 # answers "did anything fall", never "did anything run".
 #
-# NGC_ULH_FLOOR is the smallest number of PASSED cases a real run has. Skips do
+# ULH_FLOOR is the smallest number of PASSED cases a real run has. Skips do
 # not exist in this driver, so passed is the whole measure. The number is a
 # measured one: it comes from a run of this file, and that run is named in the
 # workflow beside it.
@@ -41,7 +41,7 @@ if [ "$failed" -gt 0 ]; then
     grep -E '^  FAIL ' "$log" | sed 's/^  FAIL  /  /'
 fi
 
-floor="${NGC_ULH_FLOOR:-0}"
+floor="${ULH_FLOOR:-0}"
 if [ "$passed" -eq 0 ]; then
     echo "" >&2
     echo "ci-count: kein einziger Fall ist bestanden - der Lauf hat nicht stattgefunden." >&2
